@@ -60,6 +60,8 @@ void LedUtils::blinkRed() { mBlink(LED_COLOR_RED); }
 
 void LedUtils::blinkGreen() { mBlink(LED_COLOR_GREEN); }
 
+void LedUtils::blinkPurple() { mBlink(LED_COLOR_PURPLE); }
+
 void LedUtils::setToStaticBlue() {
   mBaseColor = LED_COLOR_BLUE;
   mApplyColor();
