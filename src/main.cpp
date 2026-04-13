@@ -106,6 +106,22 @@ void setupStcc4Measurement() {
     return;
   }
 
+  uint16_t testResult = 0;
+  error = stcc4.performSelfTest(testResult);
+  if (error != NO_ERROR) {
+    led.blinkRed();
+    ESP_LOGE(TAG, "Error while calling performSelfTest.");
+    return;
+  }
+
+  if(testResult == 0) {
+    ESP_LOGI(TAG, "STCC4 self test passed");
+  }else {
+    led.blinkPurple();
+    ESP_LOGW(TAG, "STCC4 self test failed with code: %d", testResult);
+    return;
+  }
+
   error = stcc4.performConditioning();
   if (error != NO_ERROR) {
     led.blinkRed();

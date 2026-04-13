@@ -11,6 +11,7 @@ const uint32_t LED_COLOR_BLUE = Adafruit_NeoPixel::Color(0, 0, 255);
 const uint32_t LED_COLOR_GREEN = Adafruit_NeoPixel::Color(0, 255, 0);
 const uint32_t LED_COLOR_ORANGE = Adafruit_NeoPixel::Color(255, 120, 0);
 const uint32_t LED_COLOR_RED = Adafruit_NeoPixel::Color(255, 0, 0);
+const uint32_t LED_COLOR_PURPLE = Adafruit_NeoPixel::Color(128, 0, 128);
 
 /**
  * Helper for controlling the single on‑board NeoPixel LED.
@@ -70,6 +71,12 @@ public:
    * Blocking: yes (brief). Thread-safe via internal mutex.
    */
   void blinkBlue();
+
+    /**
+   * Blink the LED in purple three times, then restore the previous base color.
+   * Blocking: yes (brief). Thread-safe via internal mutex.
+   */
+  void blinkPurple();
 
 private:
   Adafruit_NeoPixel mLed;
